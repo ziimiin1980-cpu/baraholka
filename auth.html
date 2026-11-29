@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Войдите в аккаунт Толкучки или зарегистрируйтесь, чтобы размещать объявления и связываться с продавцами.">
+  <meta name="theme-color" content="#0e6b57">
+  <title>Вход и регистрация — Толкучка</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Толкучка — на главную">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 13.5 13.5 20.5a2 2 0 0 1-2.8 0L3 12.8V4h8.8l8.7 8.7a.6.6 0 0 1 0 .8Z"/>
+            <circle cx="7.8" cy="8.8" r="1.4"/>
+          </svg>
+        </span>
+        <span class="logo-text">толкучка<span class="logo-dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="index.html" data-nav="index.html">Главная</a>
+        <a href="catalog.html" data-nav="catalog.html">Каталог</a>
+        <a href="index.html#categories">Категории</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-cta" href="create.html" aria-label="Разместить объявление">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Разместить</span>
+        </a>
+        <div class="auth-slot" data-auth-slot></div>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="auth-main">
+    <div class="container auth-layout">
+      <aside class="auth-brand-panel">
+        <div class="auth-brand-top">
+          <span class="auth-brand-label">Городская барахолка</span>
+          <span class="auth-brand-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="auth-brand-copy">
+          <h1>Хорошие вещи не должны пылиться</h1>
+          <p>Покупайте и продавайте то, что действительно нужно, — рядом с домом и без лишних посредников.</p>
+          <ul class="auth-benefits">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+              Бесплатное размещение объявлений
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+              Прямые контакты с продавцом
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+              Никакой комиссии за сделку
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="auth-testimonial">
+          <p>«Продала кресло за два дня — покупатель нашёлся в соседнем районе»</p>
+          <footer>
+            <span class="avatar">АМ</span>
+            <div>
+              <strong>Анна Морозова</strong>
+              <span>Москва</span>
+            </div>
+          </footer>
+        </blockquote>
+
+        <span class="auth-circle auth-circle-1" aria-hidden="true"></span>
+        <span class="auth-circle auth-circle-2" aria-hidden="true"></span>
+      </aside>
+
+      <section class="auth-card" aria-label="Вход и регистрация">
+        <div class="auth-session" id="auth-session" hidden>
+          <div>
+            <strong>Вы уже вошли</strong>
+            <span id="auth-session-text"></span>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" data-auth-logout>Выйти</button>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Вход или регистрация">
+          <button class="auth-tab is-active" type="button" id="tab-login" role="tab"
+                  aria-selected="true" aria-controls="login-panel" data-tab="login">Войти</button>
+          <button class="auth-tab" type="button" id="tab-register" role="tab"
+                  aria-selected="false" aria-controls="register-panel" data-tab="register">Регистрация</button>
+        </div>
+
+        <div class="auth-panel" id="login-panel" role="tabpanel" aria-labelledby="tab-login">
+          <div class="auth-head">
+            <h2>С возвращением</h2>
+            <p>Войдите, чтобы размещать объявления и управлять контактами.</p>
+          </div>
+
+          <form class="auth-form" id="login-form" novalidate>
+            <p class="form-alert" id="login-error" role="alert" hidden></p>
+
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" name="email" placeholder="you@example.com"
+                     autocomplete="email" aria-describedby="err-login-email">
+              <p class="field-error" id="err-login-email" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="login-password">Пароль</label>
+              <div class="password-wrap">
+                <input type="password" id="login-password" name="password" placeholder="Минимум 6 символов"
+                       autocomplete="current-password" aria-describedby="err-login-password">
+                <button class="password-toggle" type="button" data-toggle-password="login-password" aria-label="Показать пароль" aria-pressed="false">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="err-login-password" role="alert" hidden></p>
+            </div>
+
+            <button class="btn btn-primary btn-block btn-lg" type="submit">Войти в аккаунт</button>
+          </form>
+
+          <div class="demo-account">
+            <div>
+              <strong>Демо-аккаунт</strong>
+              <span>anna@example.com · demo1234</span>
+            </div>
+            <button type="button" id="fill-demo">Подставить</button>
+          </div>
+
+          <p class="auth-switch">Нет аккаунта? <button type="button" data-switch="register">Зарегистрироваться</button></p>
+        </div>
+
+        <div class="auth-panel" id="register-panel" role="tabpanel" aria-labelledby="tab-register" hidden>
+          <div class="auth-head">
+            <h2>Создайте аккаунт</h2>
+            <p>Пара минут — и вы сможете размещать объявления.</p>
+          </div>
+
+          <form class="auth-form" id="register-form" novalidate>
+            <p class="form-alert" id="register-error" role="alert" hidden></p>
+
+            <div class="field">
+              <label for="reg-name">Имя</label>
+              <input type="text" id="reg-name" name="name" placeholder="Как к вам обращаться"
+                     maxlength="60" autocomplete="name" aria-describedby="err-reg-name">
+              <p class="field-error" id="err-reg-name" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="reg-email">Email</label>
+              <input type="email" id="reg-email" name="email" placeholder="you@example.com"
+                     autocomplete="email" aria-describedby="err-reg-email">
+              <p class="field-error" id="err-reg-email" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="reg-phone">Телефон</label>
+              <input type="tel" id="reg-phone" name="phone" placeholder="+7 (900) 000-00-00"
+                     maxlength="18" autocomplete="tel" aria-describedby="err-reg-phone">
+              <p class="field-error" id="err-reg-phone" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="reg-password">Пароль</label>
+              <div class="password-wrap">
+                <input type="password" id="reg-password" name="password" placeholder="Минимум 6 символов"
+                       autocomplete="new-password" aria-describedby="err-reg-password">
+                <button class="password-toggle" type="button" data-toggle-password="reg-password" aria-label="Показать пароль" aria-pressed="false">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <p class="field-hint">Используйте минимум 6 символов.</p>
+              <p class="field-error" id="err-reg-password" role="alert" hidden></p>
+            </div>
+
+            <button class="btn btn-primary btn-block btn-lg" type="submit">Создать аккаунт</button>
+          </form>
+
+          <p class="auth-switch">Уже есть аккаунт? <button type="button" data-switch="login">Войти</button></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer-compact">
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> Толкучка. Учебный демонстрационный проект.</p>
+      <div class="footer-inline-links">
+        <a href="catalog.html">Каталог</a>
+        <a href="create.html">Разместить объявление</a>
+        <a href="mailto:hello@tolkuchka.ru">Поддержка</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" width="1000" height="750" role="img" aria-label="Фото товара скоро появится">
+  <rect width="1000" height="750" fill="#eef0ea"/>
+  <rect x="380" y="270" width="240" height="180" rx="20" fill="none" stroke="#a9b4ac" stroke-width="10"/>
+  <circle cx="452" cy="330" r="18" fill="#a9b4ac"/>
+  <path d="m400 432 70-72 52 52 34-34 64 54" fill="none" stroke="#a9b4ac" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="500" y="512" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#7c8a80">Фото товара скоро появится</text>
+</svg>

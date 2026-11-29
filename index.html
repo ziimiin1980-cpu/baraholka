@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Толкучка — городская барахолка: покупайте и продавайте технику, мебель, одежду и вещи для хобби рядом с домом.">
+  <meta name="theme-color" content="#0e6b57">
+  <title>Толкучка — барахолка рядом с вами</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Толкучка — на главную">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 13.5 13.5 20.5a2 2 0 0 1-2.8 0L3 12.8V4h8.8l8.7 8.7a.6.6 0 0 1 0 .8Z"/>
+            <circle cx="7.8" cy="8.8" r="1.4"/>
+          </svg>
+        </span>
+        <span class="logo-text">толкучка<span class="logo-dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="index.html" data-nav="index.html">Главная</a>
+        <a href="catalog.html" data-nav="catalog.html">Каталог</a>
+        <a href="index.html#categories">Категории</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-cta" href="create.html" aria-label="Разместить объявление">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Разместить</span>
+        </a>
+        <div class="auth-slot" data-auth-slot></div>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Барахолка рядом с вами</span>
+          <h1>Хорошие вещи находят <span class="text-accent">новых хозяев</span></h1>
+          <p class="hero-lead">
+            Покупайте и продавайте технику, мебель, одежду и вещи для хобби.
+            Без комиссии, посредников и долгих переписок.
+          </p>
+
+          <form class="hero-search" action="catalog.html" method="get" role="search">
+            <div class="search-input-wrap">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" name="q" id="hero-search" placeholder="Что ищете? Например, велосипед" autocomplete="off" aria-label="Поиск объявлений">
+            </div>
+            <div class="search-select-wrap">
+              <select name="category" data-category-select data-default="Все категории" aria-label="Категория товара"></select>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <button class="btn btn-primary" type="submit">Найти</button>
+          </form>
+
+          <div class="quick-search" aria-label="Популярные запросы">
+            <span>Часто ищут:</span>
+            <a href="catalog.html?q=велосипед">велосипед</a>
+            <a href="catalog.html?q=кресло">кресло</a>
+            <a href="catalog.html?q=iphone">iPhone</a>
+            <a href="catalog.html?q=гитара">гитара</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div>
+              <dt data-stat-ads>14</dt>
+              <dd>объявлений</dd>
+            </div>
+            <div>
+              <dt data-stat-categories>8</dt>
+              <dd>категорий</dd>
+            </div>
+            <div>
+              <dt>0 ₽</dt>
+              <dd>за размещение</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-photo">
+            <img src="assets/img/bicycle.jpg" alt="" width="1000" height="750">
+            <span class="badge badge-category hero-badge">Транспорт</span>
+            <div class="hero-price-card">
+              <span>Городской велосипед, рама 54</span>
+              <strong>34 000 ₽</strong>
+            </div>
+          </div>
+          <div class="hero-float-card">
+            <span class="avatar avatar-sm">АМ</span>
+            <div>
+              <strong>Анна М.</strong>
+              <span>продавец рядом</span>
+            </div>
+            <span class="online-pill"><span></span>Онлайн</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Навигация</span>
+            <h2>Категории</h2>
+          </div>
+          <a class="link-arrow" href="catalog.html">
+            Все объявления
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Только что</span>
+            <h2>Свежие объявления</h2>
+            <p class="section-subtitle">Вещи, которым ищут нового хозяина прямо сейчас</p>
+          </div>
+          <a class="link-arrow" href="catalog.html">
+            Смотреть все
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="ads-grid" id="latest-ads"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Бесплатно и без комиссии</span>
+            <h2>Есть что продать?</h2>
+            <p>Разместите объявление за пару минут. Фото, описание и цена — этого достаточно, чтобы найти покупателя.</p>
+          </div>
+          <a class="btn btn-light" href="create.html">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Разместить объявление
+          </a>
+          <span class="cta-circle cta-circle-1" aria-hidden="true"></span>
+          <span class="cta-circle cta-circle-2" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Толкучка — на главную">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.5 13.5 13.5 20.5a2 2 0 0 1-2.8 0L3 12.8V4h8.8l8.7 8.7a.6.6 0 0 1 0 .8Z"/>
+              <circle cx="7.8" cy="8.8" r="1.4"/>
+            </svg>
+          </span>
+          <span class="logo-text">толкучка<span class="logo-dot">.</span></span>
+        </a>
+        <p>Городская барахолка для тех, кто ценит хорошие вещи и разумные цены.</p>
+        <a class="footer-mail" href="mailto:hello@tolkuchka.ru">hello@tolkuchka.ru</a>
+      </div>
+
+      <nav class="footer-col" aria-label="Разделы сайта">
+        <h2>Разделы</h2>
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="index.html#categories">Категории</a>
+        <a href="create.html">Разместить объявление</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Аккаунт">
+        <h2>Аккаунт</h2>
+        <a href="auth.html">Войти</a>
+        <a href="auth.html?mode=register">Регистрация</a>
+        <a href="create.html#tips">Советы по продаже</a>
+      </nav>
+
+      <div class="footer-col">
+        <h2>Поддержка</h2>
+        <a href="mailto:hello@tolkuchka.ru">Написать нам</a>
+        <a href="tel:+78001234567">8 800 123-45-67</a>
+        <p class="footer-note">Ежедневно с 9:00 до 21:00</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> Толкучка. Учебный демонстрационный проект.</p>
+      <p>HTML · CSS · JavaScript</p>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+</body>
+</html>

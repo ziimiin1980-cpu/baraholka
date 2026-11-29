@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог объявлений Толкучки: поиск по названию, фильтр по категориям и сортировка по цене.">
+  <meta name="theme-color" content="#0e6b57">
+  <title>Каталог объявлений — Толкучка</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Толкучка — на главную">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 13.5 13.5 20.5a2 2 0 0 1-2.8 0L3 12.8V4h8.8l8.7 8.7a.6.6 0 0 1 0 .8Z"/>
+            <circle cx="7.8" cy="8.8" r="1.4"/>
+          </svg>
+        </span>
+        <span class="logo-text">толкучка<span class="logo-dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="index.html" data-nav="index.html">Главная</a>
+        <a href="catalog.html" data-nav="catalog.html">Каталог</a>
+        <a href="index.html#categories">Категории</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-cta" href="create.html" aria-label="Разместить объявление">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Разместить</span>
+        </a>
+        <div class="auth-slot" data-auth-slot></div>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Каталог</span>
+        </nav>
+        <div class="page-head-row">
+          <div>
+            <h1>Каталог объявлений</h1>
+            <p>Найдите нужную вещь среди объявлений от продавцов со всей страны.</p>
+          </div>
+          <a class="btn btn-primary page-head-cta" href="create.html">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Разместить объявление
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="container catalog-layout">
+        <aside class="filters" id="filters" aria-label="Фильтры каталога">
+          <div class="filters-head">
+            <h2>Фильтры</h2>
+            <button class="icon-button filters-close" type="button" id="filters-close" aria-label="Закрыть фильтры">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+
+          <div class="filter-group">
+            <h3>Категория</h3>
+            <div class="filter-list" id="category-filter"></div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Цена, ₽</h3>
+            <div class="price-range">
+              <label>
+                <span class="sr-only">Цена от</span>
+                <input type="number" id="price-min" placeholder="От" min="0" inputmode="numeric">
+              </label>
+              <span class="price-dash" aria-hidden="true">—</span>
+              <label>
+                <span class="sr-only">Цена до</span>
+                <input type="number" id="price-max" placeholder="До" min="0" inputmode="numeric">
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-ghost btn-block" type="button" id="reset-filters">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg>
+            Сбросить фильтры
+          </button>
+
+          <div class="filters-note">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <p>Общайтесь в чате и проверяйте товар при встрече.</p>
+          </div>
+        </aside>
+
+        <div class="catalog-main">
+          <div class="catalog-toolbar">
+            <div class="catalog-search">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="catalog-search" placeholder="Поиск по названию" autocomplete="off" aria-label="Поиск по названию объявления">
+              <button class="search-clear" type="button" id="search-clear" aria-label="Очистить поиск" hidden>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+
+            <button class="btn btn-ghost filters-toggle" type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+              Фильтры
+              <span class="filter-count" id="filter-count" hidden>0</span>
+            </button>
+
+            <div class="sort-wrap">
+              <label class="sr-only" for="sort">Сортировка</label>
+              <select id="sort">
+                <option value="new">Сначала новые</option>
+                <option value="price-asc">Сначала дешёвые</option>
+                <option value="price-desc">Сначала дорогие</option>
+              </select>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+
+          <div class="results-line">
+            <p id="results-count" class="results-count"></p>
+            <div class="active-filters" id="active-filters"></div>
+          </div>
+
+          <div class="ads-grid catalog-grid" id="catalog-ads"></div>
+          <div id="catalog-empty" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Толкучка — на главную">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.5 13.5 13.5 20.5a2 2 0 0 1-2.8 0L3 12.8V4h8.8l8.7 8.7a.6.6 0 0 1 0 .8Z"/>
+              <circle cx="7.8" cy="8.8" r="1.4"/>
+            </svg>
+          </span>
+          <span class="logo-text">толкучка<span class="logo-dot">.</span></span>
+        </a>
+        <p>Городская барахолка для тех, кто ценит хорошие вещи и разумные цены.</p>
+        <a class="footer-mail" href="mailto:hello@tolkuchka.ru">hello@tolkuchka.ru</a>
+      </div>
+
+      <nav class="footer-col" aria-label="Разделы сайта">
+        <h2>Разделы</h2>
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="index.html#categories">Категории</a>
+        <a href="create.html">Разместить объявление</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Аккаунт">
+        <h2>Аккаунт</h2>
+        <a href="auth.html">Войти</a>
+        <a href="auth.html?mode=register">Регистрация</a>
+        <a href="create.html#tips">Советы по продаже</a>
+      </nav>
+
+      <div class="footer-col">
+        <h2>Поддержка</h2>
+        <a href="mailto:hello@tolkuchka.ru">Написать нам</a>
+        <a href="tel:+78001234567">8 800 123-45-67</a>
+        <p class="footer-note">Ежедневно с 9:00 до 21:00</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> Толкучка. Учебный демонстрационный проект.</p>
+      <p>HTML · CSS · JavaScript</p>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+</body>
+</html>

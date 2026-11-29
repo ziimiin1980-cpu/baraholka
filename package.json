@@ -1,0 +1,9 @@
+{
+  "name": "tolkuchka",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Учебный проект: сайт-барахолка на HTML, CSS и JavaScript",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
