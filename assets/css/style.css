@@ -958,6 +958,11 @@ svg {
   gap: 14px;
 }
 
+.category-grid > .empty-state,
+.ads-grid > .empty-state {
+  grid-column: 1 / -1;
+}
+
 .category-card {
   display: flex;
   align-items: center;
@@ -2300,6 +2305,12 @@ svg {
   outline: none;
   border-color: var(--brand);
   box-shadow: 0 0 0 3px rgba(14, 107, 87, 0.09);
+}
+
+.field input[readonly] {
+  background: var(--bg);
+  color: var(--muted);
+  cursor: default;
 }
 
 .field.has-error input,

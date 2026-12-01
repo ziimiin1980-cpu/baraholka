@@ -1,14 +1,12 @@
-/* Страница объявления: данные, продавец, похожие товары */
+/* Страница объявления: данные из базы, продавец, похожие товары */
 
-(() => {
+(async () => {
   const root = document.getElementById("ad-root");
   const similarBlock = document.getElementById("similar-block");
   const similarGrid = document.getElementById("similar-ads");
   const id = App.getParam("id");
-  const ad = id ? Store.findAd(id) : null;
 
-  if (!ad) {
-    document.title = "Объявление не найдено — Толкучка";
+  function showMessage(title, text) {
     root.innerHTML = `
       <nav class="breadcrumbs" aria-label="Хлебные крошки">
         <a href="index.html">Главная</a>
@@ -18,21 +16,52 @@
         <span aria-current="page">Объявление</span>
       </nav>
       ${App.emptyState(
-        "Объявление не найдено",
-        "Возможно, его уже продали или ссылка устарела. Посмотрите другие вещи в каталоге.",
+        title,
+        text,
         '<div class="empty-actions"><a class="btn btn-primary" href="catalog.html">Перейти в каталог</a><a class="btn btn-ghost" href="index.html">На главную</a></div>'
       )}`;
+  }
+
+  if (!id) {
+    document.title = "Объявление не найдено — Толкучка";
+    showMessage(
+      "Объявление не найдено",
+      "Ссылка не содержит номера объявления. Вернитесь в каталог и выберите товар."
+    );
     return;
   }
 
-  const seller = Store.findUser(ad.user_id);
-  const sellerName = ad.seller_name || (seller ? seller.name : "Продавец");
-  const sellerPhone = ad.contact || (seller && seller.contact ? seller.contact : "");
-  const sellerCity = ad.city || (seller && seller.city) || "Россия";
-  const sellerAds = Store.getAds().filter(
+  let ad;
+
+  try {
+    ad = await API.getAd(id);
+  } catch (error) {
+    console.error(error);
+    document.title = "Объявление не найдено — Толкучка";
+    showMessage(
+      error.status === 404 ? "Объявление не найдено" : "Не удалось загрузить объявление",
+      error.status === 404
+        ? "Возможно, его уже продали или ссылка устарела. Посмотрите другие вещи в каталоге."
+        : "Проверьте, что сервер и PostgreSQL запущены, затем обновите страницу."
+    );
+    return;
+  }
+
+  let allAds = [];
+  try {
+    allAds = await API.getAds();
+  } catch (error) {
+    console.error(error);
+    allAds = [ad];
+  }
+
+  const sellerName = ad.seller_name || "Продавец";
+  const sellerPhone = ad.contact || "";
+  const sellerCity = ad.city || "Россия";
+  const sellerAds = allAds.filter(
     (item) => item.user_id === ad.user_id && item.status === "active"
   ).length;
-  const category = App.categoryTitle(ad.category_id);
+  const category = ad.category_title || "Без категории";
   const sold = ad.status === "sold";
   const shortTitle =
     ad.title.length > 34 ? ad.title.slice(0, 34).trim() + "…" : ad.title;
@@ -162,19 +191,20 @@
   const messageButton = document.getElementById("message-seller");
   if (messageButton) {
     messageButton.addEventListener("click", () => {
-      if (!Store.getSession()) {
+      if (!API.getSession()) {
         App.toast("Войдите в аккаунт, чтобы написать продавцу", "error");
         return;
       }
-      App.toast("Демо-режим: чат появится после подключения сервера");
+      App.toast("Чат пока не реализован");
     });
   }
 
-  /* Похожие объявления: сначала из той же категории */
-  const otherAds = Store.getAds()
-    .filter((item) => item.id !== ad.id && item.status === "active")
+  const otherAds = allAds
+    .filter((item) => String(item.id) !== String(ad.id) && item.status === "active")
     .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-  const sameCategory = otherAds.filter((item) => item.category_id === ad.category_id);
+  const sameCategory = otherAds.filter(
+    (item) => item.category_id === ad.category_id
+  );
   const rest = otherAds.filter((item) => item.category_id !== ad.category_id);
   const similar = sameCategory.concat(rest).slice(0, 4);
 

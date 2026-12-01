@@ -5,5 +5,10 @@
   "description": "Учебный проект: сайт-барахолка на HTML, CSS и JavaScript",
   "scripts": {
     "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
   }
 }

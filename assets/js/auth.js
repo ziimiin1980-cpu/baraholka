@@ -14,7 +14,7 @@
     register: document.getElementById("register-panel")
   };
 
-  const session = Store.getSession();
+  const session = API.getSession();
   if (session) {
     sessionBanner.hidden = false;
     sessionText.textContent = `${session.name}${session.email ? " · " + session.email : ""}`;
@@ -23,7 +23,7 @@
   const sessionLogout = document.querySelector("[data-auth-logout]");
   if (sessionLogout) {
     sessionLogout.addEventListener("click", () => {
-      Store.clearSession();
+      API.clearSession();
       App.toast("Вы вышли из аккаунта");
       window.setTimeout(() => window.location.reload(), 450);
     });
@@ -113,6 +113,13 @@
     element.hidden = !message;
   }
 
+  function apiErrorMessage(error) {
+    if (!error.message || error.message === "Failed to fetch") {
+      return "Нет связи с сервером. Проверьте, что он запущен.";
+    }
+    return error.message;
+  }
+
   function setError(input, message) {
     const error = document.getElementById(`err-${input.id}`);
     if (!error) return;
@@ -152,12 +159,13 @@
   }
 
   /* ----- Вход ----- */
-  loginForm.addEventListener("submit", (event) => {
+  loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     showAlert(loginError, "");
 
     const emailInput = document.getElementById("login-email");
     const passwordInput = document.getElementById("login-password");
+    const submitButton = loginForm.querySelector('button[type="submit"]');
     const email = emailInput.value.trim().toLowerCase();
     const password = passwordInput.value;
 
@@ -177,19 +185,19 @@
       return;
     }
 
-    const user = Store.getUsers().find(
-      (item) => item.email.toLowerCase() === email && item.password === password
-    );
+    submitButton.disabled = true;
 
-    if (!user) {
-      showAlert(loginError, "Неверный email или пароль. Проверьте данные или используйте демо-аккаунт.");
+    try {
+      const data = await API.login(email, password);
+      API.setSession(data.user);
+      App.toast(`Добро пожаловать, ${data.user.name.split(/\s+/)[0]}!`);
+      redirectAfterAuth();
+    } catch (error) {
+      console.error(error);
+      showAlert(loginError, apiErrorMessage(error));
       passwordInput.focus();
-      return;
+      submitButton.disabled = false;
     }
-
-    Store.setSession(user);
-    App.toast(`Добро пожаловать, ${user.name.split(/\s+/)[0]}!`);
-    redirectAfterAuth();
   });
 
   document.getElementById("fill-demo").addEventListener("click", () => {
@@ -202,7 +210,7 @@
   });
 
   /* ----- Регистрация ----- */
-  registerForm.addEventListener("submit", (event) => {
+  registerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     showAlert(registerError, "");
 
@@ -210,6 +218,7 @@
     const emailInput = document.getElementById("reg-email");
     const phoneInput = document.getElementById("reg-phone");
     const passwordInput = document.getElementById("reg-password");
+    const submitButton = registerForm.querySelector('button[type="submit"]');
 
     const name = nameInput.value.trim();
     const email = emailInput.value.trim().toLowerCase();
@@ -240,31 +249,20 @@
       return;
     }
 
-    const emailTaken = Store.getUsers().some(
-      (user) => user.email && user.email.toLowerCase() === email
-    );
+    submitButton.disabled = true;
 
-    if (emailTaken) {
-      setError(emailInput, "Аккаунт с таким email уже существует");
-      emailInput.focus();
-      return;
+    try {
+      const data = await API.register({ name, email, phone, password });
+      API.setSession(data.user);
+      App.toast("Аккаунт создан. Добро пожаловать!");
+      redirectAfterAuth();
+    } catch (error) {
+      console.error(error);
+      showAlert(registerError, apiErrorMessage(error));
+      if (error.status === 409) {
+        setError(emailInput, "Аккаунт с таким email уже существует");
+      }
+      submitButton.disabled = false;
     }
-
-    const user = {
-      id: Store.nextUserId(),
-      name,
-      email,
-      password,
-      contact: phone
-    };
-
-    if (!Store.saveUser(user)) {
-      showAlert(registerError, "Не удалось создать аккаунт: браузер не сохраняет данные.");
-      return;
-    }
-
-    Store.setSession(user);
-    App.toast("Аккаунт создан. Добро пожаловать!");
-    redirectAfterAuth();
   });
 })();

@@ -69,11 +69,6 @@ const App = (() => {
     });
   }
 
-  function categoryTitle(id) {
-    const category = CATEGORIES.find((item) => item.id === Number(id));
-    return category ? category.title : "Без категории";
-  }
-
   function formatPrice(price) {
     return Number(price).toLocaleString("ru-RU") + "\u00A0₽";
   }
@@ -123,7 +118,7 @@ const App = (() => {
         <a class="ad-card-media" href="ad.html?id=${encodeURIComponent(ad.id)}" tabindex="-1" aria-hidden="true">
           <img src="${image}" alt="${escapeHtml(ad.title)}" loading="lazy"
                onerror="this.onerror=null;this.src='assets/img/placeholder.svg'">
-          <span class="badge badge-category">${escapeHtml(categoryTitle(ad.category_id))}</span>
+          <span class="badge badge-category">${escapeHtml(ad.category_title || "Без категории")}</span>
           ${sold ? '<span class="badge badge-sold">Продано</span>' : ""}
         </a>
         <div class="ad-card-body">
@@ -172,17 +167,14 @@ const App = (() => {
     }, 3200);
   }
 
-  function populateCategorySelects() {
-    document.querySelectorAll("[data-category-select]").forEach((select) => {
-      if (select.options.length > 1) return;
-      const defaultLabel = select.dataset.default || "Все категории";
-      select.innerHTML =
-        `<option value="">${escapeHtml(defaultLabel)}</option>` +
-        CATEGORIES.map(
-          (category) =>
-            `<option value="${category.id}">${escapeHtml(category.title)}</option>`
-        ).join("");
-    });
+  function fillCategorySelect(select, categories, defaultLabel = "Все категории") {
+    if (!select) return;
+    select.innerHTML =
+      `<option value="">${escapeHtml(defaultLabel)}</option>` +
+      categories.map(
+        (category) =>
+          `<option value="${category.id}">${escapeHtml(category.title)}</option>`
+      ).join("");
   }
 
   function initHeader() {
@@ -200,7 +192,7 @@ const App = (() => {
     });
 
     const slot = document.querySelector("[data-auth-slot]");
-    const session = Store.getSession();
+    const session = API.getSession();
 
     if (slot) {
       if (session) {
@@ -264,7 +256,7 @@ const App = (() => {
       });
 
       userMenu.querySelector("[data-logout]").addEventListener("click", () => {
-        Store.clearSession();
+        API.clearSession();
         closeDropdown();
         toast("Вы вышли из аккаунта");
         window.setTimeout(() => window.location.reload(), 450);
@@ -316,7 +308,6 @@ const App = (() => {
     icon,
     categoryIcon,
     escapeHtml,
-    categoryTitle,
     formatPrice,
     formatDate,
     plural,
@@ -326,8 +317,8 @@ const App = (() => {
     emptyState,
     toast,
     getParam,
+    fillCategorySelect,
     init() {
-      populateCategorySelects();
       initHeader();
       initFooterYear();
     }

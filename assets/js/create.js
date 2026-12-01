@@ -1,14 +1,15 @@
 /* Добавление объявления: загрузка фото, проверка полей, сохранение */
 
-(() => {
+(async () => {
   const form = document.getElementById("create-form");
-  const session = Store.getSession();
+  const session = API.getSession();
   const notice = document.getElementById("form-notice");
   const noticeText = document.getElementById("form-notice-text");
 
   const nameInput = document.getElementById("seller-name");
   const phoneInput = document.getElementById("phone");
   const cityInput = document.getElementById("city");
+  const categorySelect = document.getElementById("category");
   const priceInput = document.getElementById("price");
   const description = document.getElementById("description");
   const counter = document.getElementById("desc-counter");
@@ -26,21 +27,26 @@
   let previewUrl = null;
   let submitting = false;
 
+  /* Категории загружаем из базы */
+  try {
+    const categories = await API.getCategories();
+    App.fillCategorySelect(categorySelect, categories, "Выберите категорию");
+  } catch (error) {
+    console.error(error);
+    App.toast("Не удалось загрузить категории", "error");
+  }
+
   /* Подставляем данные авторизованного пользователя */
   if (session) {
     nameInput.value = session.name || "";
     phoneInput.value = session.contact || "";
-    if (session.city) {
-      const option = Array.from(cityInput.options).find(
-        (item) => item.value === session.city
-      );
-      if (option) cityInput.value = session.city;
-    }
+    nameInput.readOnly = true;
+    phoneInput.readOnly = true;
 
     notice.classList.add("is-signed");
     const link = notice.querySelector("a");
     if (link) link.hidden = true;
-    noticeText.innerHTML = `Вы вошли как <strong>${App.escapeHtml(session.name)}</strong>. Контактные данные можно изменить.`;
+    noticeText.innerHTML = `Вы вошли как <strong>${App.escapeHtml(session.name)}</strong>. Данные взяты из профиля.`;
   }
 
   /* Счётчик символов описания */
@@ -261,7 +267,7 @@
 
     try {
       const title = document.getElementById("title").value.trim();
-      const categoryId = Number(document.getElementById("category").value);
+      const categoryId = Number(categorySelect.value);
       const price = Math.round(Number(priceInput.value));
       const name = nameInput.value.trim();
       const phone = phoneInput.value.trim();
@@ -270,51 +276,17 @@
         ? await compressImage(photoFile)
         : "assets/img/placeholder.svg";
 
-      let userId;
-
-      if (session) {
-        userId = session.id;
-      } else {
-        /* Гость получает запись в users, чтобы сохранить связь ads.user_id */
-        const existingUser = Store.getUsers().find(
-          (user) => user.name === name && user.contact === phone
-        );
-
-        if (existingUser) {
-          userId = existingUser.id;
-        } else {
-          const newUser = {
-            id: Store.nextUserId(),
-            name,
-            email: "",
-            password: "",
-            contact: phone,
-            city
-          };
-          if (!Store.saveUser(newUser)) {
-            throw new Error("Не удалось сохранить данные продавца");
-          }
-          userId = newUser.id;
-        }
-      }
-
-      const ad = {
-        id: Store.nextAdId(),
-        user_id: userId,
+      const ad = await API.createAd({
+        user_id: session ? session.id : null,
         category_id: categoryId,
         title,
         price,
-        status: "active",
         description: description.value.trim(),
         image,
         city,
-        created_at: new Date().toISOString(),
-        seller_name: name,
-        contact: phone
-      };
-
-      const saved = Store.saveAd(ad);
-      if (!saved) throw new Error("Не удалось сохранить объявление");
+        name,
+        phone
+      });
 
       App.toast("Объявление опубликовано");
       window.setTimeout(() => {
@@ -322,10 +294,11 @@
       }, 700);
     } catch (error) {
       console.error(error);
-      App.toast(
-        "Не удалось сохранить объявление. Возможно, закончилось место в браузере.",
-        "error"
-      );
+      const message =
+        !error.message || error.message === "Failed to fetch"
+          ? "Нет связи с сервером. Проверьте, что он запущен."
+          : error.message;
+      App.toast(message, "error");
       submitting = false;
       submitButton.disabled = false;
       submitButton.innerHTML = originalText;

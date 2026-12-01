@@ -1,9 +1,8 @@
 /* Каталог: поиск, фильтры, сортировка и синхронизация с URL */
 
-(() => {
-  const ads = Store.getAds().sort(
-    (a, b) => new Date(b.created_at) - new Date(a.created_at)
-  );
+(async () => {
+  let ads = [];
+  let categories = [];
 
   const elements = {
     search: document.getElementById("catalog-search"),
@@ -31,7 +30,7 @@
 
   const state = {
     q: (App.getParam("q") || "").trim(),
-    category: CATEGORIES.some((item) => item.id === urlCategory) ? urlCategory : 0,
+    category: Number(urlCategory) || 0,
     min: urlMin !== null && urlMin !== "" ? Number(urlMin) : null,
     max: urlMax !== null && urlMax !== "" ? Number(urlMax) : null,
     sort: validSorts.includes(urlSort) ? urlSort : "new"
@@ -39,7 +38,7 @@
 
   function renderCategories() {
     const rows = [{ id: 0, title: "Все категории", count: ads.length }].concat(
-      CATEGORIES.map((category) => ({
+      categories.map((category) => ({
         id: category.id,
         title: category.title,
         count: ads.filter((ad) => ad.category_id === category.id).length
@@ -90,8 +89,11 @@
     }
 
     if (state.category) {
+      const selectedCategory = categories.find(
+        (item) => item.id === state.category
+      );
       chips.push(
-        `<button class="filter-chip" type="button" data-clear="category">${App.escapeHtml(App.categoryTitle(state.category))} ${App.icon("x")}</button>`
+        `<button class="filter-chip" type="button" data-clear="category">${App.escapeHtml(selectedCategory ? selectedCategory.title : "Категория")} ${App.icon("x")}</button>`
       );
     }
 
@@ -184,6 +186,30 @@
   elements.sort.value = state.sort;
   if (state.min !== null && !Number.isNaN(state.min)) elements.priceMin.value = state.min;
   if (state.max !== null && !Number.isNaN(state.max)) elements.priceMax.value = state.max;
+
+  try {
+    const data = await Promise.all([API.getAds(), API.getCategories()]);
+    ads = data[0].sort(
+      (a, b) => new Date(b.created_at) - new Date(a.created_at)
+    );
+    categories = data[1];
+
+    if (state.category && !categories.some((item) => item.id === state.category)) {
+      state.category = 0;
+    }
+  } catch (error) {
+    console.error(error);
+    elements.resultsCount.textContent = "Не удалось загрузить объявления";
+    elements.grid.hidden = true;
+    elements.empty.hidden = false;
+    elements.empty.innerHTML = App.emptyState(
+      "Каталог не загрузился",
+      "Проверьте, что сервер и PostgreSQL запущены, затем обновите страницу.",
+      ""
+    );
+    App.toast("Нет связи с сервером или базой данных", "error");
+    return;
+  }
 
   renderCategories();
   renderResults();
