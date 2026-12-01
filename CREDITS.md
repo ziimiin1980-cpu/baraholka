@@ -30,11 +30,6 @@
 | `sneakers.jpg` | https://www.pexels.com/photo/4252969/ |
 | `jacket.jpg` | https://www.pexels.com/photo/16428589/ |
 
-## Шрифт
-
-**Inter** — автор Rasmus Andersson, лицензия SIL Open Font License 1.1.
-Файлы подключены локально через пакет Fontsource: https://fontsource.org/fonts/inter
-
 ## Иконки
 
 Иконки нарисованы вручную в виде inline SVG специально для проекта.
